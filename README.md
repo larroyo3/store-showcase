@@ -78,6 +78,10 @@ It never uploads anything to the Play Console or App Store Connect, and never co
 
 [MIT](LICENSE). The Aléa example screenshots are © Lucas Arroyo and are included only to show what the skill does. Potling is a fictional app made up for the second example.
 
+## Made by
+
+I'm [Lucas Arroyo](https://github.com/larroyo3), a mobile developer in Lyon, working in Android and Kotlin Multiplatform. I built store-showcase for my own apps, starting with Aléa. Need a mobile app built, or your store listing redone? I take freelance projects through [Acyll Studios](https://acyllstudios.fr).
+
 ## Support
 
 If store-showcase made your store listing shine, consider buying me a coffee ☕
