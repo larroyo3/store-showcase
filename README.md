@@ -6,9 +6,9 @@
 
 A skill for [Claude Code](https://claude.com/claude-code). Ask it to make your store listing stand out: it opens your app on an Android emulator or iOS simulator, captures the screens, reads your brand from the code, and renders upload-ready PNGs that read as one continuous strip.
 
-![Before: five raw emulator screenshots of Aléa. After: the same screens as a Play Store set made with store-showcase](docs/before-after.jpg)
+![Before: Aléa's five Play Store screenshots in a typical template, pale background and generic phone. After: the same screens as a set made with store-showcase, in Aléa's own brand](docs/before-after.jpg)
 
-<sub>Aléa, an app that picks a bar or restaurant for you: the raw screens from the emulator, then the Play Store set this skill made from them.</sub>
+<sub>Aléa, an app that picks a bar or restaurant for you: its Play Store set in a typical screenshot template, then the set this skill made from the same screens.</sub>
 
 ## What it does
 
