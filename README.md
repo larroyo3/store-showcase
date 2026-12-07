@@ -2,11 +2,13 @@
 
 **Agency-grade Google Play and App Store screenshots, made from your app's real screens, in your app's own brand.**
 
+[![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-D97757?logo=claude&logoColor=white)](https://claude.com/claude-code) [![MIT licence](https://img.shields.io/badge/licence-MIT-informational)](LICENSE)
+
 A skill for [Claude Code](https://claude.com/claude-code). Ask it to make your store listing stand out: it opens your app on an Android emulator or iOS simulator, captures the screens, reads your brand from the code, and renders upload-ready PNGs that read as one continuous strip.
 
-![A five-screenshot Play Store set made with store-showcase](skills/store-showcase/references/examples/alea/strip.jpg)
+![Before: five raw emulator screenshots of Aléa. After: the same screens as a Play Store set made with store-showcase](docs/before-after.jpg)
 
-<sub>The Play Store set of Aléa, an app that picks a bar or restaurant for you. Made with this skill.</sub>
+<sub>Aléa, an app that picks a bar or restaurant for you: the raw screens from the emulator, then the Play Store set this skill made from them.</sub>
 
 ![A five-screenshot App Store set in a soft style, made with store-showcase](skills/store-showcase/references/examples/potling/strip.jpg)
 
