@@ -75,3 +75,9 @@ It never uploads anything to the Play Console or App Store Connect, and never co
 ## License
 
 [MIT](LICENSE). The Aléa example screenshots are © Lucas Arroyo and are included only to show what the skill does. Potling is a fictional app made up for the second example.
+
+## Support
+
+If store-showcase made your store listing shine, consider buying me a coffee ☕
+
+<a target="_blank" href="https://buymeacoffee.com/acyll" style="display: inline-block;"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black" alt="BuyMeACoffee" height="40" /></a>
