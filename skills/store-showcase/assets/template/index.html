@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Store screenshots</title>
+<!--
+  store-showcase template. Every screenshot lives on ONE strip (data-panels × data-w),
+  so that elements can cross from one screenshot to the next.
+  index.html#3      → screenshot 3 alone (PNG render)
+  index.html#grid   → 10 % grid on each screen + anchor points (to set data-box / data-at); #3grid for one
+  render.sh reads the strip's sizes from the data-* attributes of <body>.
+  Google Play: <body data-panels="5" data-w="1080" data-h="1920">, --H: 1920px, phone .phone (Android).
+  App Store (iPhone 6.9", 1320 × 2868): keep Play's coordinates, the screenshot is just taller,
+  and Chrome scales up at render time: <body data-panels="5" data-w="1080" data-h="2347" data-out-w="1320" data-out-h="2868">,
+  --H: 2347px, phone .phone.phone--ios. See the skill's references/ios.md.
+-->
+<style>
+/* ── 1. The app's fonts (copied into assets/fonts) ──────────────────────────── */
+@font-face { font-family: Display; src: url(assets/fonts/display.ttf); }
+@font-face { font-family: Body; src: url(assets/fonts/body-regular.ttf); font-weight: 400; }
+@font-face { font-family: Body; src: url(assets/fonts/body-medium.ttf); font-weight: 500; }
+@font-face { font-family: Body; src: url(assets/fonts/body-bold.ttf); font-weight: 700; }
+
+/* ── 2. Brand: replace with the app's tokens (brief.md) ─────────────────────── */
+:root {
+  --W: 1080px; --H: 1920px;              /* one screenshot; keep equal to data-w / data-h (iPhone: 1080 × 2347) */
+  --ink: #0d0d0d;                         /* dark text, outlines, phone shell */
+  --paper: #f7f7f2;                       /* light background */
+  --brand: #2c3bff;                       /* strong background */
+  --on-brand: #ffffff;                    /* text on --brand */
+  --brand-soft: #dde0ff;                  /* secondary text on --brand */
+  --accent: #ff7a1a;                      /* accent: stickers, banner, shadow on --brand */
+  --muted: #55554f;                       /* secondary text on --paper */
+  --font-display: Display, sans-serif;
+  --font-body: Body, sans-serif;
+
+  /* Graphic language. Neo-brutalist: outlines + hard shadows (values below).
+     Soft: --line: 0px; --drop: 0 30px 70px rgba(0,0,0,.18); --radius: 36px; --headline-case: none; --headline-shadow: none. */
+  --line: 5px;
+  --drop: 14px 14px 0 var(--ink);
+  --radius: 28px;
+  --headline-case: uppercase;
+  --headline-leading: .9;
+  --headline-shadow: 10px 10px 0 var(--ink);   /* shadow of light headlines on a strong background */
+}
+
+/* ── 3. Building blocks ─────────────────────────────────────────────────────── */
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #1b1b1b; }
+body { font-family: var(--font-body); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+.strip { position: relative; height: var(--H); overflow: hidden; }
+.bg { position: absolute; top: 0; width: var(--W); height: var(--H); }
+.bg--brand { background: var(--brand); }
+.bg--paper { background: var(--paper); }
+/* A panel: the positioning frame of one screenshot. No hidden overflow, on purpose. */
+.p { position: absolute; top: 0; width: var(--W); height: var(--H); }
+.clip { position: absolute; inset: 0; overflow: hidden; }   /* for a decoration that must stay inside its screenshot */
+
+/* Poster headline: 2 lines, huge. Size set per screenshot (style="font-size:…"). */
+.h { position: absolute; left: 78px; margin: 0; font-family: var(--font-display); font-weight: 400; text-transform: var(--headline-case); line-height: var(--headline-leading); letter-spacing: 1px; white-space: nowrap; }
+.h--light { color: var(--on-brand); text-shadow: var(--headline-shadow); }
+.h--dark { color: var(--ink); }
+.h small { font-family: var(--font-body); font-weight: 700; font-size: .3em; letter-spacing: 2px; vertical-align: .75em; }
+/* Comma at the end of a line: with tight leading it drops onto the next line. */
+.cm { position: relative; top: -.13em; }
+
+.sub { position: absolute; left: 80px; width: 900px; margin: 0; font-size: 42px; line-height: 1.25; font-weight: 500; }
+.sub--on-brand { color: var(--brand-soft); }
+.sub--on-brand b { color: var(--on-brand); }
+.sub--on-paper { color: var(--muted); }
+.sub--on-paper b { color: var(--ink); }
+
+/* Phone. --sw = width of the displayed screen, --rot = tilt. */
+.phone { position: absolute; --sw: 700px; --bezel: 20px; --rot: 0deg; width: calc(var(--sw) + 2 * var(--bezel)); padding: var(--bezel); background: var(--ink); border-radius: calc(var(--sw) * .15); box-shadow: var(--drop); transform: rotate(var(--rot)); }
+.phone .screen { position: relative; overflow: hidden; border-radius: calc(var(--sw) * .123); }
+.phone .screen > img { display: block; width: var(--sw); }
+.phone::before { content: ""; position: absolute; z-index: 1; left: 50%; top: calc(var(--bezel) + 26px); width: 30px; height: 30px; margin-left: -15px; border-radius: 50%; background: var(--ink); }
+/* iPhone: Dynamic Island, rounder corners. Required for the App Store (no Android phone at Apple). */
+.phone--ios { border-radius: calc(var(--sw) * .17); }
+.phone--ios .screen { border-radius: calc(var(--sw) * .142); }
+.phone--ios::before { top: calc(var(--bezel) + var(--sw) * .026); width: calc(var(--sw) * .286); height: calc(var(--sw) * .084); margin-left: calc(var(--sw) * -.143); border-radius: 999px; background: #000; }
+.phone--soft { background: #fff; box-shadow: 0 0 0 2px rgba(0,0,0,.08), 0 40px 80px rgba(0,0,0,.22); }
+.phone--bare { padding: 0; --bezel: 0px; background: none; }
+.phone--bare::before { display: none; }
+.phone--bare .screen { box-shadow: var(--drop); }
+
+/* Element that breaks out of the screen.
+   .lift = a cut-out of the raw capture, enlarged (generic, works for any app):
+     data-on="ph2"            id of the phone
+     data-box="x,y,w,h"       region of the screen, in fractions (read it with #grid or argent's describe)
+     data-scale="1.3"         × its size inside the phone (≤ 1.8 stays sharp with a 1280 px capture)
+     data-rot="-2"            tilt in degrees; data-shift="dx,dy" offsets in px; style="--r:24px" = radius
+   .pop  = a component rebuilt in HTML/CSS (sharper; for an element tilted in the app or on a busy background):
+     data-on, data-at="fx,fy" (center of the original), data-scale, data-rot, data-shift. */
+.lift { position: absolute; --r: var(--radius); border-radius: var(--r); background-repeat: no-repeat; outline: var(--line) solid var(--ink); box-shadow: var(--drop); }
+.lift--flat { outline: none; box-shadow: none; }
+.pop { position: absolute; }
+
+.bubble { position: absolute; padding: 22px 34px 24px; background: #fff; border: var(--line) solid var(--ink); border-radius: 40px; box-shadow: var(--drop); font-size: 40px; font-weight: 700; line-height: 1; white-space: nowrap; }
+.bubble--l { border-bottom-left-radius: 8px; }
+.bubble--r { border-bottom-right-radius: 8px; }
+
+.sticker { position: absolute; padding: 14px 26px 10px; border: var(--line) solid var(--ink); box-shadow: var(--drop); font-family: var(--font-display); font-size: 60px; letter-spacing: 2px; line-height: 1; text-transform: uppercase; white-space: nowrap; background: var(--accent); color: var(--ink); }
+
+/* Banner across the whole strip: data-text is repeated. */
+.tape { position: absolute; left: -300px; right: -300px; height: 104px; display: flex; align-items: center; overflow: hidden; white-space: nowrap; background: var(--accent); border-top: 7px solid var(--ink); border-bottom: 7px solid var(--ink); font-family: var(--font-display); font-size: 58px; letter-spacing: 2px; color: var(--ink); padding-top: 4px; }
+
+/* Pin / chip (badge, icon, number). */
+.pin { position: absolute; width: 190px; height: 190px; border-radius: 50%; border: calc(var(--line) + 2px) solid var(--ink); box-shadow: var(--drop); display: flex; align-items: center; justify-content: center; background: #fff; color: var(--ink); font-family: var(--font-display); font-size: 110px; }
+.pin svg { width: 50%; height: 50%; }
+
+.rays { position: absolute; border-radius: 50%; background: repeating-conic-gradient(from 0deg, var(--brand-soft) 0 6deg, transparent 6deg 15deg); -webkit-mask: radial-gradient(circle, #000 25%, transparent 70%); mask: radial-gradient(circle, #000 25%, transparent 70%); }
+
+/* Single-screenshot render, and alignment grid. */
+html.single, html.single body { overflow: hidden; }
+.anchor { position: absolute; width: 0; height: 0; }
+html.grid .screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(90deg, rgba(255,0,80,.55) 0 2px, transparent 2px 10%), repeating-linear-gradient(0deg, rgba(255,0,80,.55) 0 2px, transparent 2px 10%); }
+html.grid .anchor::after { content: ""; position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; background: #ff0050; box-shadow: 0 0 0 3px #fff; }
+.gl { position: absolute; z-index: 2; font: 700 22px/1 monospace; color: #fff; background: #ff0050; padding: 2px 4px; }
+</style>
+</head>
+<body data-panels="5" data-w="1080" data-h="1920">
+<div class="strip" id="strip">
+
+  <!-- Backgrounds: one per screenshot, alternating strong / light. -->
+  <div class="bg bg--brand" style="left:0"></div>
+  <div class="bg bg--paper" style="left:1080px"></div>
+  <div class="bg bg--brand" style="left:2160px"></div>
+  <div class="bg bg--paper" style="left:3240px"></div>
+  <div class="bg bg--brand" style="left:4320px"></div>
+
+  <!-- Continuity element, behind the phones (here a brand banner). -->
+  <div class="tape" style="top:1530px; transform:rotate(-1.6deg)" data-text="WORD · WORD · WORD · "></div>
+
+  <!-- 01 · HOOK ─ logo + promise + home screen + the main CTA breaking out -->
+  <section class="p" style="left:0">
+    <img src="assets/logo/logo.svg" alt="" style="position:absolute; left:80px; top:88px; height:104px">
+    <h1 class="h h--light" style="top:276px; font-size:200px">Headline<br>on two.</h1>
+    <p class="sub sub--on-brand" style="top:660px">What the app does, concretely. <b>The benefit.</b></p>
+    <div class="phone" id="ph1" style="left:170px; top:1000px; --rot:-3deg"><div class="screen"><img src="assets/screens/01.png" alt=""></div></div>
+    <!-- Cut-out example: the main button, at the bottom of the screen (set it with #grid). -->
+    <div class="lift" data-on="ph1" data-box="0.05,0.78,0.90,0.07" data-scale="1.35" data-rot="-2" data-shift="0,-560"></div>
+  </section>
+
+  <!-- 02 · THE KEY MOMENT ─ the result card breaks out of the screen -->
+  <section class="p" style="left:1080px">
+    <h2 class="h h--dark" style="top:118px; font-size:220px">Headline<br>two.</h2>
+    <p class="sub sub--on-paper" style="top:560px">One sentence. <b>The part that matters.</b></p>
+    <div class="phone" id="ph2" style="left:250px; top:780px; --rot:3deg"><div class="screen"><img src="assets/screens/02.png" alt=""></div></div>
+    <div class="lift" data-on="ph2" data-box="0.05,0.30,0.90,0.30" data-scale="1.3" data-rot="-1.5" data-shift="-60,0"></div>
+  </section>
+
+  <!-- 03 · WHAT SETS IT APART ─ e.g. a rebuilt component (.pop) instead of a cut-out -->
+  <section class="p" style="left:2160px">
+    <h2 class="h h--light" style="top:118px; font-size:200px">Headline<br>three.</h2>
+    <p class="sub sub--on-brand" style="top:520px">One sentence. <b>The part that matters.</b></p>
+    <div class="phone" id="ph3" style="left:170px; top:760px; --rot:-3deg"><div class="screen"><img src="assets/screens/03.png" alt=""></div></div>
+    <div class="pop" data-on="ph3" data-at="0.50,0.40" data-scale="2.6" data-rot="-1">
+      <div class="sticker" style="position:static">Component</div>
+    </div>
+  </section>
+
+  <!-- 04 · PROGRESS -->
+  <section class="p" style="left:3240px">
+    <h2 class="h h--dark" style="top:118px; font-size:212px">Headline<br>four.</h2>
+    <p class="sub sub--on-paper" style="top:560px">One sentence. <b>The part that matters.</b></p>
+    <div class="clip"><div class="rays" style="left:-268px; top:581px; width:1700px; height:1700px"></div></div>
+    <div class="phone" id="ph4" style="left:200px; top:800px; --rot:3deg"><div class="screen"><img src="assets/screens/04.png" alt=""></div></div>
+  </section>
+
+  <!-- 05 · COLLECTION / WRAP-UP -->
+  <section class="p" style="left:4320px">
+    <h2 class="h h--light" style="top:118px; font-size:168px">Headline<br>five.</h2>
+    <p class="sub sub--on-brand" style="top:500px">One sentence. <b>The part that matters.</b></p>
+    <div class="phone" id="ph5" style="left:170px; top:720px; --rot:-3deg"><div class="screen"><img src="assets/screens/05.png" alt=""></div></div>
+    <div class="pin" style="left:22px; top:1130px; transform:rotate(-8deg); background:var(--accent)">1</div>
+  </section>
+</div>
+
+<script>
+/* ── Icons: paste the app's paths here (24 grid), then use <i data-i="name"></i>. ── */
+const ICONS = {
+  // check: ["M5 12l5 5 9-10"],
+};
+document.querySelectorAll("i[data-i]").forEach((el) => {
+  const paths = (ICONS[el.dataset.i] || []).map((d) => `<path d="${d}"/>`).join("");
+  el.style.display = "inline-flex";
+  el.innerHTML = `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="${el.dataset.sw || 2.2}" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
+});
+
+/* ── Strip layout ── */
+const body = document.body;
+const N = +body.dataset.panels, W = +body.dataset.w, H = +body.dataset.h;
+const strip = document.getElementById("strip");
+strip.style.width = `${N * W}px`;
+document.querySelectorAll(".tape[data-text]").forEach((t) => { t.textContent = t.dataset.text.repeat(Math.ceil((N * W + 600) / 300)); });
+
+const hash = location.hash.slice(1);
+const single = parseInt(hash, 10);
+if (single >= 1 && single <= N) {
+  document.documentElement.classList.add("single");
+  strip.style.transform = `translateX(${-(single - 1) * W}px)`;
+}
+if (hash.includes("grid")) document.documentElement.classList.add("grid");
+
+/* ── Anchoring: places an element on a point of a phone's screen, tilt included. ── */
+const nums = (s, d) => (s ? s.split(",").map(Number) : d);
+function anchor(phone, fx, fy) {
+  const m = document.createElement("b");
+  m.className = "anchor";
+  m.style.left = `${fx * 100}%`;
+  m.style.top = `${fy * 100}%`;
+  phone.querySelector(".screen").appendChild(m);
+  const r = m.getBoundingClientRect();
+  return { x: r.left, y: r.top };
+}
+function placeAt(el, pt) {
+  const pr = el.offsetParent.getBoundingClientRect();
+  const [dx, dy] = nums(el.dataset.shift, [0, 0]);
+  el.style.left = `${pt.x - pr.left + dx}px`;
+  el.style.top = `${pt.y - pr.top + dy}px`;
+}
+function layout() {
+  document.querySelectorAll(".lift[data-on]").forEach((el) => {
+    const phone = document.getElementById(el.dataset.on);
+    const img = phone.querySelector(".screen > img");
+    const src = el.dataset.src || img.getAttribute("src");
+    const go = (nw, nh) => {
+      const [x, y, w, h] = nums(el.dataset.box);
+      const k = (img.offsetWidth * (+el.dataset.scale || 1)) / nw;   // displayed px per capture px
+      el.style.width = `${w * nw * k}px`;
+      el.style.height = `${h * nh * k}px`;
+      el.style.backgroundImage = `url("${src}")`;
+      el.style.backgroundSize = `${nw * k}px ${nh * k}px`;
+      el.style.backgroundPosition = `${-x * nw * k}px ${-y * nh * k}px`;
+      el.style.transform = `translate(-50%,-50%) rotate(${+el.dataset.rot || 0}deg)`;
+      placeAt(el, anchor(phone, x + w / 2, y + h / 2));
+    };
+    if (el.dataset.src) { const i = new Image(); i.onload = () => go(i.naturalWidth, i.naturalHeight); i.src = src; }
+    else go(img.naturalWidth, img.naturalHeight);
+  });
+  document.querySelectorAll(".pop[data-on]").forEach((el) => {
+    const phone = document.getElementById(el.dataset.on);
+    const [fx, fy] = nums(el.dataset.at, [0.5, 0.5]);
+    el.style.transformOrigin = "center";
+    el.style.transform = `translate(-50%,-50%) scale(${+el.dataset.scale || 1}) rotate(${+el.dataset.rot || 0}deg)`;
+    placeAt(el, anchor(phone, fx, fy));
+  });
+  if (document.documentElement.classList.contains("grid")) {
+    document.querySelectorAll(".phone .screen").forEach((s) => {
+      for (let i = 1; i < 10; i++) {
+        s.insertAdjacentHTML("beforeend", `<span class="gl" style="left:${i * 10}%;top:0">.${i}</span><span class="gl" style="top:${i * 10}%;left:0">.${i}</span>`);
+      }
+    });
+  }
+}
+Promise.all([document.fonts.ready, new Promise((ok) => (document.readyState === "complete" ? ok() : addEventListener("load", ok)))]).then(layout);
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "store-showcase",
+  "version": "1.0.0",
+  "description": "Agency-grade Google Play and App Store screenshots from your app's real screens: poster headlines, UI that breaks out of the phone, one continuous strip, your app's own brand.",
+  "author": { "name": "Lucas Arroyo", "url": "https://github.com/larroyo3" },
+  "homepage": "https://github.com/larroyo3/store-showcase",
+  "repository": "https://github.com/larroyo3/store-showcase",
+  "license": "MIT",
+  "keywords": ["app-store", "play-store", "screenshots", "aso", "mobile", "android", "ios", "design"]
+}

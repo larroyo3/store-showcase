@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Aléa — Play Store screenshots</title>
+<!--
+  Example made with this skill for Aléa (an Android app that picks a bar or restaurant at random; French listing).
+  For reading, not rendering: the assets it loads (the app's design-system CSS, fonts, logo, captures) are not
+  shipped with the skill. It predates the template's helpers: .zoom is placed by hand where the template uses
+  .pop with data-on / data-at, and the strip size is hardcoded instead of read from <body data-*>.
+  See strip.jpg next to this file for the result.
+-->
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/bundle.css">
+<style>
+@font-face { font-family: Anton; src: url(assets/fonts/anton_regular.ttf); }
+@font-face { font-family: "Space Grotesk"; src: url(assets/fonts/spacegrotesk_regular.ttf); font-weight: 400; }
+@font-face { font-family: "Space Grotesk"; src: url(assets/fonts/spacegrotesk_medium.ttf); font-weight: 500; }
+@font-face { font-family: "Space Grotesk"; src: url(assets/fonts/spacegrotesk_semibold.ttf); font-weight: 600; }
+@font-face { font-family: "Space Grotesk"; src: url(assets/fonts/spacegrotesk_bold.ttf); font-weight: 700; }
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #1b1b1b; }
+body { font-family: var(--font-body); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+/* The strip of 5 screenshots, side by side: elements can cross from one to the next. */
+.strip { position: relative; width: 5400px; height: 1920px; overflow: hidden; }
+.bg { position: absolute; top: 0; width: 1080px; height: 1920px; }
+.bg--cobalt { background: var(--cobalt); }
+.bg--paper { background: var(--paper); }
+.p { position: absolute; top: 0; width: 1080px; height: 1920px; }
+
+/* Headlines: Anton in caps, hard ink shadow on cobalt. */
+.h { position: absolute; left: 78px; margin: 0; font-family: var(--font-display); font-weight: 400; text-transform: uppercase; line-height: .9; letter-spacing: 1px; white-space: nowrap; }
+.h--paper { color: var(--paper); text-shadow: 10px 10px 0 var(--ink); }
+.h--ink { color: var(--ink); }
+.h small { font-family: var(--font-body); font-weight: 700; font-size: .3em; letter-spacing: 2px; vertical-align: .75em; margin: 0 .1em 0 0; }
+/* The É accent in orange outlined in ink, like the app's AleaAccentText. */
+.acc { position: relative; display: inline-block; }
+/* Lifted comma: with Anton's tight leading it would drop onto the next line. */
+.cm { position: relative; top: -.13em; }
+.acc::after { content: "É"; position: absolute; left: 0; top: 0; color: var(--orange); -webkit-text-stroke: .045em var(--ink); paint-order: stroke fill; clip-path: inset(-.6em -.2em .89em -.2em); }
+
+.sub { position: absolute; left: 80px; width: 900px; margin: 0; font-size: 42px; line-height: 1.25; font-weight: 500; }
+.sub--tint { color: var(--cobalt-tint); }
+.sub--muted { color: var(--ink-muted); }
+.sub b { font-weight: 700; }
+.sub--tint b { color: var(--surface); }
+.sub--muted b { color: var(--ink); }
+
+/* Brand phone: ink shell, hard shadow. */
+.phone { position: absolute; width: 740px; padding: 20px; background: var(--ink); border-radius: 104px; box-shadow: 18px 18px 0 var(--sh, var(--ink)); }
+.phone img { display: block; width: 700px; border-radius: 86px; }
+.phone::before { content: ""; position: absolute; left: 50%; top: 46px; width: 30px; height: 30px; margin-left: -15px; border-radius: 50%; background: var(--ink); }
+.phone::after { content: ""; position: absolute; right: -9px; top: 300px; width: 10px; height: 150px; border-radius: 0 6px 6px 0; background: var(--ink); }
+.sh-orange { --sh: var(--orange); }
+
+/* A design-system component at real size, scaled up: outlines and shadows follow the scale. */
+.zoom { position: absolute; transform-origin: center; }
+
+/* Category banner, in one piece across the 5 screenshots. */
+.tape { position: absolute; left: -300px; width: 6000px; height: 104px; display: flex; align-items: center; overflow: hidden; white-space: nowrap; background: var(--orange); border-top: 7px solid var(--ink); border-bottom: 7px solid var(--ink); font-family: var(--font-display); font-size: 58px; letter-spacing: 2px; color: var(--ink); padding-top: 4px; }
+
+/* Speech bubbles: the "where do we go?" debate. */
+.bubble { position: absolute; padding: 22px 34px 24px; background: var(--surface); border: 5px solid var(--ink); border-radius: 40px; box-shadow: 8px 8px 0 var(--ink); font-size: 40px; font-weight: 700; line-height: 1; white-space: nowrap; }
+.bubble--l { border-bottom-left-radius: 8px; }
+.bubble--r { border-bottom-right-radius: 8px; }
+.bubble--tint { background: var(--cobalt-tint); }
+
+/* Big Anton sticker. */
+.stk { position: absolute; padding: 14px 26px 10px; border: 6px solid var(--ink); box-shadow: 9px 9px 0 var(--ink); font-family: var(--font-display); font-size: 64px; letter-spacing: 2px; line-height: 1; text-transform: uppercase; white-space: nowrap; }
+.stk--orange { background: var(--orange); color: var(--ink); }
+.stk--paper { background: var(--paper); color: var(--ink); }
+.stk--cobalt { background: var(--cobalt); color: var(--on-cobalt); }
+
+/* Level chip. */
+.level { position: absolute; width: 440px; height: 440px; border-radius: 50%; background: var(--orange); border: 10px solid var(--ink); box-shadow: 16px 16px 0 var(--ink); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 310px; line-height: 1; padding-top: 18px; }
+.rays { position: absolute; border-radius: 50%; background: repeating-conic-gradient(from 0deg, var(--cobalt-tint) 0 6deg, transparent 6deg 15deg); -webkit-mask: radial-gradient(circle, #000 25%, transparent 70%); mask: radial-gradient(circle, #000 25%, transparent 70%); }
+
+/* Badges as pins. */
+.pin { position: absolute; width: 190px; height: 190px; border-radius: 50%; border: 7px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); display: flex; align-items: center; justify-content: center; background: var(--surface); color: var(--ink); }
+.pin svg { width: 96px; height: 96px; }
+.pin--orange { background: var(--orange); }
+.pin--tint { background: var(--cobalt-tint); }
+.pin--locked { background: transparent; border-style: dashed; box-shadow: none; color: var(--cobalt-tint); border-color: var(--cobalt-tint); }
+
+i[data-i] { display: inline-flex; font-style: normal; }
+i[data-i] svg { width: 100%; height: 100%; }
+
+/* Single-screenshot render: index.html#2 */
+html.single, html.single body { width: 1080px; height: 1920px; overflow: hidden; }
+.al-seal { text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div class="strip" id="strip">
+
+  <!-- Backgrounds -->
+  <div class="bg bg--cobalt" style="left:0"></div>
+  <div class="bg bg--paper"  style="left:1080px"></div>
+  <div class="bg bg--cobalt" style="left:2160px"></div>
+  <div class="bg bg--paper"  style="left:3240px"></div>
+  <div class="bg bg--cobalt" style="left:4320px"></div>
+
+  <!-- Continuous banner, behind the phones -->
+  <div class="tape" style="top:1530px; transform:rotate(-1.6deg)"><span id="tape-text"></span></div>
+
+  <!-- 01 · HOOK: THE DRAW ─────────────────────────────────────────── -->
+  <section class="p" style="left:0">
+    <img src="assets/logo/alea-logo-horizontal-sticker.svg" alt="" style="position:absolute; left:80px; top:88px; height:104px; transform:rotate(-3deg); transform-origin:left center">
+    <h1 class="h h--paper" style="top:276px; font-size:200px">Z<span class="acc">É</span>ro d<span class="acc">É</span>bat.<br>Un bouton.</h1>
+    <p class="sub sub--tint" style="top:660px">Aléa tire au sort <b>ton bar, ton resto ou ton café.</b> Toi, tu y vas.</p>
+
+    <div class="phone sh-orange" style="left:170px; top:1000px; transform:rotate(-3deg)"><img src="assets/screens/tirage.png" alt=""></div>
+
+    <div class="bubble bubble--l" style="left:56px; top:824px; transform:rotate(-4deg)">Je sais pas, et toi ?</div>
+    <div class="bubble bubble--r bubble--tint" style="left:410px; top:936px; transform:rotate(3deg)">Pas là, on y était hier.</div>
+
+    <div class="zoom" style="left:540px; top:1770px; width:350px; transform:translate(-50%,-50%) scale(2.5) rotate(-2deg); transform-origin:center">
+      <button class="al-btn al-btn--primary" style="width:350px"><i data-i="dice" style="width:24px;height:24px"></i>Tirer — N°027</button>
+    </div>
+  </section>
+
+  <!-- 02 · KEY MOMENT: THE RESULT ──────────────────────────────────────── -->
+  <section class="p" style="left:1080px">
+    <h2 class="h h--ink" style="top:118px; font-size:232px">Le hasard<br>tranche.</h2>
+    <p class="sub sub--muted" style="top:560px">Une adresse, <b>pas une liste de cinquante.</b> Une relance coûte un joker.</p>
+
+    <div class="phone" style="left:250px; top:780px; transform:rotate(3deg)"><img src="assets/screens/resultat.png" alt=""></div>
+
+    <div class="zoom" style="left:90px; top:1235px; width:330px; transform:scale(2.6); transform-origin:left top">
+      <div class="al-ticket" style="width:330px">
+        <span class="al-ticket__kind">Restaurant</span>
+        <h3 class="al-ticket__name">Mamasan</h3>
+        <div class="al-ticket__place"><i data-i="pin" style="width:18px;height:18px"></i>Lyon 2e</div>
+        <div class="al-ticket__cut"></div>
+        <dl class="al-ticket__meta" style="grid-template-columns:1fr 1fr">
+          <div><dt>Distance</dt><dd>160 m</dd></div>
+          <div><dt>Ouvre à</dt><dd>19h45</dd></div>
+        </dl>
+        <div class="al-tags"><span class="al-tag">À emporter</span></div>
+        <div class="al-seal">Validé par le hasard</div>
+      </div>
+    </div>
+
+    <div class="zoom" style="left:905px; top:945px; transform:translate(-50%,-50%) scale(2) rotate(7deg); transform-origin:center">
+      <span class="al-counter al-counter--accent"><i data-i="reroll" style="width:18px;height:18px"></i>Jokers 3/3</span>
+    </div>
+  </section>
+
+  <!-- 03 · WHAT SETS IT APART: THE LOGBOOK ────────────────────────────────────────── -->
+  <section class="p" style="left:2160px">
+    <h2 class="h h--paper" style="top:118px; font-size:178px">Culte<span class="cm">,</span> sympa<br>ou bof ?</h2>
+    <p class="sub sub--tint" style="top:478px">Le lendemain, tu donnes ton verdict. <b>Ton carnet garde chaque sortie.</b></p>
+
+    <div class="phone sh-orange" style="left:170px; top:740px; transform:rotate(-3deg)"><img src="assets/screens/carnet.png" alt=""></div>
+
+    <div class="zoom" style="left:510px; top:1380px; width:350px; transform:translate(-50%,-50%) scale(2.7) rotate(-2deg); transform-origin:center">
+      <div class="al-hrow" style="box-shadow:var(--shadow-sm)">
+        <div class="al-hrow__stub"><span class="al-hrow__stubtop">N°</span><span class="al-hrow__stubnum">027</span></div>
+        <div class="al-hrow__body"><span class="al-hrow__name">Mamasan</span><span class="al-hrow__meta">Jeu. 29 · Lyon 2e</span></div>
+        <div class="al-hrow__end"><span class="al-badge al-badge--loved">Culte</span></div>
+      </div>
+    </div>
+    <div class="zoom" style="left:570px; top:1524px; width:350px; transform:translate(-50%,-50%) scale(2.7) rotate(1.5deg); transform-origin:center">
+      <div class="al-hrow" style="box-shadow:var(--shadow-sm)">
+        <div class="al-hrow__stub"><span class="al-hrow__stubtop">N°</span><span class="al-hrow__stubnum">026</span></div>
+        <div class="al-hrow__body"><span class="al-hrow__name">Buvette Saint-Antoine</span><span class="al-hrow__meta">Mar. 27 · Lyon 2e</span></div>
+        <div class="al-hrow__end"><span class="al-badge al-badge--done">Sympa</span></div>
+      </div>
+    </div>
+    <div class="zoom" style="left:530px; top:1684px; width:350px; transform:translate(-50%,-50%) scale(2.7) rotate(-1deg); transform-origin:center">
+      <div class="al-hrow" style="box-shadow:var(--shadow-sm)">
+        <div class="al-hrow__stub"><span class="al-hrow__stubtop">N°</span><span class="al-hrow__stubnum">024</span></div>
+        <div class="al-hrow__body"><span class="al-hrow__name">Fratelli Parisi</span><span class="al-hrow__meta">Lun. 26 · Lyon 6e</span></div>
+        <div class="al-hrow__end"><span class="al-badge">Bof</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · PROGRESS: LEVEL ────────────────────────────────────────── -->
+  <section class="p" style="left:3240px">
+    <h2 class="h h--ink" style="top:118px; font-size:212px">Tu y vas.<br>Tu montes.</h2>
+    <p class="sub sub--muted" style="top:560px">Chaque sortie validée te fait grimper : <b>Globe-trotter, Oiseau de nuit…</b></p>
+
+    <div style="position:absolute; inset:0; overflow:hidden"><div class="rays" style="left:-268px; top:581px; width:1700px; height:1700px"></div></div>
+    <div class="phone" style="left:200px; top:800px; transform:rotate(3deg)"><img src="assets/screens/niveau.png" alt=""></div>
+
+    <div class="level" style="left:362px; top:1211px">6</div>
+    <div class="stk stk--orange" style="left:593px; top:1135px; transform:translate(-50%,-50%) rotate(-6deg); font-size:58px">Niveau supérieur</div>
+  </section>
+
+  <!-- 05 · COLLECTION: PROFILE ────────────────────────────────────────── -->
+  <section class="p" style="left:4320px">
+    <h2 class="h h--paper" style="top:118px; font-size:168px">Collectionne<br>les badges.</h2>
+    <p class="sub sub--tint" style="top:500px">Bars, restos, quartiers, séries : <b>20 badges à débloquer.</b></p>
+
+    <div class="phone sh-orange" style="left:170px; top:720px; transform:rotate(-3deg)"><img src="assets/screens/profil.png" alt=""></div>
+
+    <div class="pin pin--orange" style="left:22px;  top:1130px; transform:rotate(-8deg)"><i data-i="glass"></i></div>
+    <div class="pin"             style="left:868px; top:1010px; transform:rotate(6deg)"><i data-i="cutlery"></i></div>
+    <div class="pin pin--tint"   style="left:880px; top:1330px; transform:rotate(-5deg)"><i data-i="cup"></i></div>
+    <div class="pin"             style="left:30px;  top:1470px; transform:rotate(7deg)"><i data-i="moon"></i></div>
+    <div class="pin pin--orange" style="left:800px; top:1660px; transform:rotate(-4deg)"><i data-i="star"></i></div>
+  </section>
+</div>
+
+<script>
+// Paths copied from the app's AleaIcons.kt (24 grid, 2.2 stroke, round caps).
+const circ = (cx, cy, r) => `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${r * 2} 0a${r} ${r} 0 1 0 ${-r * 2} 0z`;
+const SQ = "M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4z";
+const ICONS = {
+  dice: { s: [SQ], d: [[8.5, 8.5], [12, 12], [15.5, 15.5]] },
+  pin: { s: ["M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z", circ(12, 9.5, 2.5)] },
+  reroll: { s: ["M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"] },
+  navigate: { s: ["M3 11l18-8-8 18-2-8z"] },
+  check: { s: ["M5 12l5 5 9-10"] },
+  moon: { s: ["M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"] },
+  flame: { s: ["M12 21c-4 0-7-2.7-7-6.5 0-3 2-5 3.5-6.5.3 2 1.5 3 2.5 3 0-3 1-6 4-8 0 3 4 5.5 4 11 0 4-3 7-7 7z"] },
+  glass: { s: ["M5 4h14l-7 8z", "M12 12v8", "M8 20h8"] },
+  cutlery: { s: ["M5 3v4a2 2 0 0 0 4 0V3", "M7 3v18", "M17 21V3c-2 1.5-3 4.5-3 9h3"] },
+  cup: { s: ["M4 9h12v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z", "M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16", "M8 3v3M12 3v3", "M4 21h12"] },
+  star: { s: ["M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"] },
+};
+document.querySelectorAll("i[data-i]").forEach((el) => {
+  const ic = ICONS[el.dataset.i];
+  const sw = el.dataset.sw || 2.2;
+  const paths = ic.s.map((d) => `<path d="${d}"/>`).join("");
+  const dots = (ic.d || []).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.3" fill="currentColor" stroke="none"/>`).join("");
+  el.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${paths}${dots}</svg>`;
+});
+document.getElementById("tape-text").textContent = "BAR · RESTO · CAFÉ · FAST-FOOD · ".repeat(40);
+
+// index.html#N: shows only screenshot N (1 to 5), for the PNG render.
+const n = parseInt(location.hash.slice(1), 10);
+if (n >= 1 && n <= 5) {
+  document.documentElement.classList.add("single");
+  document.getElementById("strip").style.transform = `translateX(${-(n - 1) * 1080}px)`;
+}
+</script>
+</body>
+</html>

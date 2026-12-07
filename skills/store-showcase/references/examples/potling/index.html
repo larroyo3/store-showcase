@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Potling — App Store screenshots</title>
+<!--
+  Example made with this skill for Potling, a fictional plant-care app (soft style, English listing, App Store).
+  Built from the skill's template: same building blocks as Aléa, opposite look. Compare with ../alea/.
+  For reading, not rendering: the fonts (Fraunces, DM Sans, both OFL) and captures it loads are not shipped.
+  See strip.jpg next to this file for the result, and brief.md for the brand and storyboard behind it.
+-->
+<!--
+  store-showcase template. Every screenshot lives on ONE strip (data-panels × data-w),
+  so that elements can cross from one screenshot to the next.
+  index.html#3      → screenshot 3 alone (PNG render)
+  index.html#grid   → 10 % grid on each screen + anchor points (to set data-box / data-at); #3grid for one
+  render.sh reads the strip's sizes from the data-* attributes of <body>.
+  Google Play: <body data-panels="5" data-w="1080" data-h="1920">, --H: 1920px, phone .phone (Android).
+  App Store (iPhone 6.9", 1320 × 2868): keep Play's coordinates, the screenshot is just taller,
+  and Chrome scales up at render time: <body data-panels="5" data-w="1080" data-h="2347" data-out-w="1320" data-out-h="2868">,
+  --H: 2347px, phone .phone.phone--ios. See the skill's references/ios.md.
+-->
+<style>
+/* ── 1. The app's fonts (copied into assets/fonts) ──────────────────────────── */
+@font-face { font-family: Display; src: url(assets/fonts/display.ttf); font-weight: 100 900; }
+@font-face { font-family: Body; src: url(assets/fonts/body.ttf); font-weight: 100 1000; }
+
+/* ── 2. Brand: replace with the app's tokens (brief.md) ─────────────────────── */
+:root {
+  --W: 1080px; --H: 2347px;               /* iPhone: 1080 × 2347, scaled to 1320 × 2868 at render */
+  --ink: #1B2B24;                         /* text on cream */
+  --paper: #F6F1E7;                       /* cream */
+  --brand: #1E4535;                       /* forest */
+  --on-brand: #F6F1E7;
+  --brand-soft: #B9D3B4;                  /* sage: sublines on forest */
+  --accent: #E2774F;                      /* clay */
+  --muted: #5E6E66;
+  --font-display: Display, serif;
+  --font-body: Body, sans-serif;
+
+  /* Soft: no outlines, wide blurred shadows tinted forest, large radii, sentence case. */
+  --line: 0px;
+  --drop: 0 40px 90px rgba(10, 34, 24, .30), 0 8px 20px rgba(10, 34, 24, .12);
+  --radius: 50px;
+  --headline-case: none;
+  --headline-leading: 1;
+  --headline-shadow: none;
+}
+
+/* ── 3. Building blocks ─────────────────────────────────────────────────────── */
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #1b1b1b; }
+body { font-family: var(--font-body); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+.strip { position: relative; height: var(--H); overflow: hidden; }
+.bg { position: absolute; top: 0; width: var(--W); height: var(--H); }
+.bg--brand { background: var(--brand); }
+.bg--paper { background: var(--paper); }
+/* A panel: the positioning frame of one screenshot. No hidden overflow, on purpose. */
+.p { position: absolute; top: 0; width: var(--W); height: var(--H); }
+.clip { position: absolute; inset: 0; overflow: hidden; }   /* for a decoration that must stay inside its screenshot */
+
+/* Poster headline: 2 lines, huge. Size set per screenshot (style="font-size:…"). */
+.h { position: absolute; left: 78px; margin: 0; font-family: var(--font-display); font-weight: 400; text-transform: var(--headline-case); line-height: var(--headline-leading); letter-spacing: 1px; white-space: nowrap; }
+.h--light { color: var(--on-brand); text-shadow: var(--headline-shadow); }
+.h--dark { color: var(--ink); }
+.h small { font-family: var(--font-body); font-weight: 700; font-size: .3em; letter-spacing: 2px; vertical-align: .75em; }
+/* Comma at the end of a line: with tight leading it drops onto the next line. */
+.cm { position: relative; top: -.13em; }
+
+.sub { position: absolute; left: 80px; width: 900px; margin: 0; font-size: 42px; line-height: 1.25; font-weight: 500; }
+.sub--on-brand { color: var(--brand-soft); }
+.sub--on-brand b { color: var(--on-brand); }
+.sub--on-paper { color: var(--muted); }
+.sub--on-paper b { color: var(--ink); }
+
+/* Phone. --sw = width of the displayed screen, --rot = tilt. */
+.phone { position: absolute; --sw: 700px; --bezel: 20px; --rot: 0deg; width: calc(var(--sw) + 2 * var(--bezel)); padding: var(--bezel); background: var(--ink); border-radius: calc(var(--sw) * .15); box-shadow: var(--drop); transform: rotate(var(--rot)); }
+.phone .screen { position: relative; overflow: hidden; border-radius: calc(var(--sw) * .123); }
+.phone .screen > img { display: block; width: var(--sw); }
+.phone::before { content: ""; position: absolute; z-index: 1; left: 50%; top: calc(var(--bezel) + 26px); width: 30px; height: 30px; margin-left: -15px; border-radius: 50%; background: var(--ink); }
+/* iPhone: Dynamic Island, rounder corners. Required for the App Store (no Android phone at Apple). */
+.phone--ios { border-radius: calc(var(--sw) * .17); }
+.phone--ios .screen { border-radius: calc(var(--sw) * .142); }
+.phone--ios::before { top: calc(var(--bezel) + var(--sw) * .026); width: calc(var(--sw) * .286); height: calc(var(--sw) * .084); margin-left: calc(var(--sw) * -.143); border-radius: 999px; background: #000; }
+.phone--soft { background: #fff; box-shadow: 0 0 0 2px rgba(0,0,0,.08), 0 40px 80px rgba(0,0,0,.22); }
+.phone--bare { padding: 0; --bezel: 0px; background: none; }
+.phone--bare::before { display: none; }
+.phone--bare .screen { box-shadow: var(--drop); }
+
+/* Element that breaks out of the screen.
+   .lift = a cut-out of the raw capture, enlarged (generic, works for any app):
+     data-on="ph2"            id of the phone
+     data-box="x,y,w,h"       region of the screen, in fractions (read it with #grid or argent's describe)
+     data-scale="1.3"         × its size inside the phone (≤ 1.8 stays sharp with a 1280 px capture)
+     data-rot="-2"            tilt in degrees; data-shift="dx,dy" offsets in px; style="--r:24px" = radius
+   .pop  = a component rebuilt in HTML/CSS (sharper; for an element tilted in the app or on a busy background):
+     data-on, data-at="fx,fy" (center of the original), data-scale, data-rot, data-shift. */
+.lift { position: absolute; --r: var(--radius); border-radius: var(--r); background-repeat: no-repeat; outline: var(--line) solid var(--ink); box-shadow: var(--drop); }
+.lift--flat { outline: none; box-shadow: none; }
+.pop { position: absolute; }
+
+.bubble { position: absolute; padding: 22px 34px 24px; background: #fff; border: var(--line) solid var(--ink); border-radius: 40px; box-shadow: var(--drop); font-size: 40px; font-weight: 700; line-height: 1; white-space: nowrap; }
+.bubble--l { border-bottom-left-radius: 8px; }
+.bubble--r { border-bottom-right-radius: 8px; }
+
+.sticker { position: absolute; padding: 14px 26px 10px; border: var(--line) solid var(--ink); box-shadow: var(--drop); font-family: var(--font-display); font-size: 60px; letter-spacing: 2px; line-height: 1; text-transform: uppercase; white-space: nowrap; background: var(--accent); color: var(--ink); }
+
+/* Banner across the whole strip: data-text is repeated. */
+.tape { position: absolute; left: -300px; right: -300px; height: 104px; display: flex; align-items: center; overflow: hidden; white-space: nowrap; background: var(--accent); border-top: 7px solid var(--ink); border-bottom: 7px solid var(--ink); font-family: var(--font-display); font-size: 58px; letter-spacing: 2px; color: var(--ink); padding-top: 4px; }
+
+/* Pin / chip (badge, icon, number). */
+.pin { position: absolute; width: 190px; height: 190px; border-radius: 50%; border: calc(var(--line) + 2px) solid var(--ink); box-shadow: var(--drop); display: flex; align-items: center; justify-content: center; background: #fff; color: var(--ink); font-family: var(--font-display); font-size: 110px; }
+.pin svg { width: 50%; height: 50%; }
+
+.rays { position: absolute; border-radius: 50%; background: repeating-conic-gradient(from 0deg, var(--brand-soft) 0 6deg, transparent 6deg 15deg); -webkit-mask: radial-gradient(circle, #000 25%, transparent 70%); mask: radial-gradient(circle, #000 25%, transparent 70%); }
+
+/* Single-screenshot render, and alignment grid. */
+html.single, html.single body { overflow: hidden; }
+.anchor { position: absolute; width: 0; height: 0; }
+html.grid .screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(90deg, rgba(255,0,80,.55) 0 2px, transparent 2px 10%), repeating-linear-gradient(0deg, rgba(255,0,80,.55) 0 2px, transparent 2px 10%); }
+html.grid .anchor::after { content: ""; position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; background: #ff0050; box-shadow: 0 0 0 3px #fff; }
+.gl { position: absolute; z-index: 2; font: 700 22px/1 monospace; color: #fff; background: #ff0050; padding: 2px 4px; }
+
+/* ── Potling: soft style on top of the template ── */
+.h { font-weight: 600; font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 144; letter-spacing: -3px; }
+.h em { font-style: normal; color: var(--accent); }
+.sub { font-weight: 400; font-size: 44px; line-height: 1.3; }
+.sub b { font-weight: 700; }
+.phone--soft { background: #FBF8F2; box-shadow: var(--drop); }
+.logo { position: absolute; left: 78px; top: 116px; display: flex; align-items: center; gap: 18px; color: var(--paper); font-family: var(--font-display); font-weight: 600; font-variation-settings: "SOFT" 100, "opsz" 144; font-size: 96px; letter-spacing: -2px; line-height: 1; }
+.logo svg { width: 92px; height: 92px; }
+.vine { position: absolute; left: 0; top: 0; pointer-events: none; }
+.medal { position: absolute; width: 220px; height: 220px; border-radius: 50%; display: flex; justify-content: center; box-shadow: var(--drop); overflow: hidden; }
+.medal svg { width: 170px; height: 187px; margin-top: 26px; }
+/* "Perfect for Pip", rebuilt at the app's own size (pt) and scaled by .pop */
+.sp-card { width: 400px; height: 112px; display: flex; align-items: center; gap: 14px; padding: 0 16px; background: #fff; border-radius: 22px; box-shadow: 0 14px 34px rgba(10,34,24,.28), 0 3px 8px rgba(10,34,24,.12); font-family: var(--font-body); }
+.sp-av { width: 62px; height: 62px; border-radius: 50%; background: #DCE8D5; flex-shrink: 0; overflow: hidden; display: flex; justify-content: center; }
+.sp-av svg { width: 54px; height: 60px; margin-top: 6px; }
+.sp-t { font-family: var(--font-display); font-weight: 560; font-variation-settings: "SOFT" 100, "opsz" 72; font-size: 22px; color: #1E4535; letter-spacing: -.2px; }
+.sp-s { font-size: 14px; line-height: 1.35; color: #6A7a71; margin-top: 2px; }
+.sp-ok { width: 34px; height: 34px; border-radius: 50%; background: #3D8B5F; color: #fff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.sp-ok svg { width: 18px; height: 18px; }
+</style>
+</head>
+<body data-panels="5" data-w="1080" data-h="2347" data-out-w="1320" data-out-h="2868">
+<div class="strip" id="strip">
+
+  <!-- Backgrounds: forest / cream. -->
+  <div class="bg bg--brand" style="left:0"></div>
+  <div class="bg bg--paper" style="left:1080px"></div>
+  <div class="bg bg--brand" style="left:2160px"></div>
+  <div class="bg bg--paper" style="left:3240px"></div>
+  <div class="bg bg--brand" style="left:4320px"></div>
+
+  <!-- Continuity: a leafy vine behind the phones, across the whole strip (drawn by the script). -->
+  <svg class="vine" id="vine"></svg>
+
+  <!-- 01 · HOOK ─ logo + promise + Today, the first task row breaks out -->
+  <section class="p" style="left:0">
+    <div class="logo"><svg viewBox="0 0 100 100"><path d="M18 84C18 46 40 22 86 14c-4 44-26 68-68 70z" fill="#5DA35B"/><path d="M18 84L58 44" stroke="#1E4535" stroke-width="7" stroke-linecap="round"/></svg>potling</div>
+    <h1 class="h h--light" style="top:268px; font-size:158px">Happy plants,<br>zero guessing.</h1>
+    <p class="sub sub--on-brand" style="top:610px">Potling tells you <b>what each plant needs today.</b> You just water.</p>
+    <div class="phone phone--ios phone--soft" id="ph1" style="left:120px; top:880px; --sw:800px; --rot:-3deg"><div class="screen"><img src="assets/screens/01.png" alt=""></div></div>
+    <div class="lift" data-on="ph1" data-box="0.0455,0.3556,0.9091,0.0816" data-scale="1.38" data-rot="-2.5" style="--r:55px"></div>
+  </section>
+
+  <!-- 02 · KEY MOMENT ─ Monty's page, the next-watering card breaks out -->
+  <section class="p" style="left:1080px">
+    <h2 class="h h--dark" style="top:150px; font-size:148px; color:var(--brand)">Water day?<br>Potling knows.</h2>
+    <p class="sub sub--on-paper" style="top:500px">Every plant gets <b>its own schedule</b>, down to the millilitre.</p>
+    <div class="phone phone--ios phone--soft" id="ph2" style="left:150px; top:790px; --sw:800px; --rot:3deg"><div class="screen"><img src="assets/screens/02.png" alt=""></div></div>
+    <div class="lift" data-on="ph2" data-box="0.0455,0.4665,0.9091,0.1423" data-scale="1.3" data-rot="2" data-shift="-50,0" style="--r:52px"></div>
+  </section>
+
+  <!-- 03 · WHAT SETS IT APART ─ the light meter; the verdict card is rebuilt (.pop) to stay sharp at ×2.2 -->
+  <section class="p" style="left:2160px">
+    <h2 class="h h--light" style="top:150px; font-size:156px">Find their<br>sunny spot.</h2>
+    <p class="sub sub--on-brand" style="top:500px">Your camera <b>measures the light</b> and tells you which plant will love it there.</p>
+    <div class="phone phone--ios phone--soft" id="ph3" style="left:120px; top:790px; --sw:800px; --rot:-3deg"><div class="screen"><img src="assets/screens/03.png" alt=""></div></div>
+    <div class="pop" data-on="ph3" data-at="0.5,0.5816" data-scale="2.2" data-rot="-2">
+      <div class="sp-card"><div class="sp-av" data-plant="pilea"></div><div style="flex:1"><div class="sp-t">Perfect for Pip</div><div class="sp-s">Pileas love 1,000–2,500 lux, out of direct sun.</div></div><div class="sp-ok"><i data-i="check"></i></div></div>
+    </div>
+  </section>
+
+  <!-- 04 · PROGRESS ─ the streak card breaks out -->
+  <section class="p" style="left:3240px">
+    <h2 class="h h--dark" style="top:150px; font-size:176px; color:var(--brand)">See them<br>thrive.</h2>
+    <p class="sub sub--on-paper" style="top:500px">Streaks, new leaves, <b>every watering logged.</b></p>
+    <div class="phone phone--ios phone--soft" id="ph4" style="left:150px; top:790px; --sw:800px; --rot:3deg"><div class="screen"><img src="assets/screens/04.png" alt=""></div></div>
+    <div class="lift" data-on="ph4" data-box="0.0455,0.1569,0.9091,0.1569" data-scale="1.3" data-rot="-2.5" style="--r:66px"></div>
+  </section>
+
+  <!-- 05 · COLLECTION ─ Cleo's card breaks out; one plant floats out as a medallion -->
+  <section class="p" style="left:4320px">
+    <h2 class="h h--light" style="top:150px; font-size:146px">All your green,<br>one shelf.</h2>
+    <p class="sub sub--on-brand" style="top:500px"><b>14 plants, 4 rooms</b>, and what each one needs at a glance.</p>
+    <div class="phone phone--ios phone--soft" id="ph5" style="left:120px; top:790px; --sw:800px; --rot:-3deg"><div class="screen"><img src="assets/screens/05.png" alt=""></div></div>
+    <div class="lift" data-on="ph5" data-box="0.5159,0.2113,0.4386,0.2176" data-scale="1.36" data-rot="5" data-shift="-10,40" style="--r:55px"></div>
+    <div class="medal" style="left:-40px; top:1560px; background:#FBEFC9; transform:rotate(-6deg)" data-plant="snake"></div>
+  </section>
+</div>
+
+<script>
+/* ── Icons: paste the app's paths here (24 grid), then use <i data-i="name"></i>. ── */
+const ICONS = {
+  check: ["M5 12.5l4.5 4.5L19 7.5"],
+};
+
+/* Potling's plant illustrations (100 × 110 grid), as in the app. */
+const POT = { clay: ["#D9774F", "#C4653F"], cream: ["#EDE4D3", "#DCCFB8"], sage: ["#9DB89A", "#86A483"], ink: ["#2B3B34", "#1E2B25"] };
+const pot = (c) => `<path d="M27 72h46l-6 34H33z" fill="${POT[c][0]}"/><rect x="24" y="66" width="52" height="11" rx="4" fill="${POT[c][1]}"/>`;
+const PLANTS = {
+  pilea: () => `<path d="M50 70V30M50 60L30 40M50 55l22-18M50 45L36 24M50 42l16-20" stroke="#4E8B4F" stroke-width="2.5" fill="none"/><circle cx="50" cy="24" r="10" fill="#6DB46A"/><circle cx="27" cy="37" r="11" fill="#5DA35B"/><circle cx="74" cy="34" r="11" fill="#6DB46A"/><circle cx="34" cy="20" r="8.5" fill="#7CC078"/><circle cx="67" cy="18" r="8.5" fill="#5DA35B"/>${pot("cream")}`,
+  snake: () => `<path d="M30 70c-4-20-2-38 6-56 4 18 4 38 2 56z" fill="#2F7350"/><path d="M44 70c-2-24 0-44 8-62 5 20 5 42 1 62z" fill="#3D8B5F"/><path d="M58 70c0-18 4-34 12-48 3 16 1 32-4 48z" fill="#2F7350"/><path d="M36 14c-6 18-8 36-6 56M52 8c-6 20-8 40-8 62" stroke="#E6D27A" stroke-width="2" fill="none"/>${pot("ink")}`,
+  fern: () => `${[-40, -22, -6, 8, 24, 40].map((a, i) => `<g transform="rotate(${a} 50 68)"><path d="M50 68V${20 + (i % 2) * 8}" stroke="#4E8B4F" stroke-width="2.5"/>${[0, 1, 2, 3, 4].map((k) => `<ellipse cx="45" cy="${60 - k * 8}" rx="6" ry="2.6" fill="#5DA35B" transform="rotate(-25 45 ${60 - k * 8})"/><ellipse cx="55" cy="${60 - k * 8}" rx="6" ry="2.6" fill="#6DB46A" transform="rotate(25 55 ${60 - k * 8})"/>`).join("")}</g>`).join("")}${pot("clay")}`,
+};
+document.querySelectorAll("[data-plant]").forEach((el) => { el.innerHTML = `<svg viewBox="0 0 100 110">${PLANTS[el.dataset.plant]()}</svg>`; });
+
+/* The vine: one wavy stem across the strip, leaves alternating along it. */
+(function vine() {
+  const svg = document.getElementById("vine"), N = +document.body.dataset.panels, W = +document.body.dataset.w;
+  const len = N * W, y0 = 1560, amp = 70, per = 900;
+  const yAt = (x) => y0 + amp * Math.sin((x / per) * 2 * Math.PI);
+  let d = `M-40 ${yAt(-40)}`;
+  for (let x = -40; x <= len + 40; x += 20) d += ` L${x} ${yAt(x).toFixed(1)}`;
+  let leaves = "";
+  for (let x = 30, k = 0; x < len; x += 95, k++) {
+    const slope = (yAt(x + 1) - yAt(x - 1)) / 2, a = Math.atan(slope) * 180 / Math.PI, side = k % 2 ? 1 : -1;
+    const fill = ["#5DA35B", "#7CC078", "#3D8B5F"][k % 3];
+    leaves += `<g transform="translate(${x} ${yAt(x).toFixed(1)}) rotate(${(a + side * 52).toFixed(1)})"><path d="M0 0C14 -22 46 -26 72 0C46 26 14 22 0 0z" fill="${fill}"/><path d="M4 0H60" stroke="rgba(0,0,0,.14)" stroke-width="3" stroke-linecap="round"/></g>`;
+  }
+  svg.setAttribute("width", len); svg.setAttribute("height", document.body.dataset.h);
+  svg.innerHTML = `<path d="${d}" fill="none" stroke="#4E8B4F" stroke-width="9" stroke-linecap="round"/>${leaves}`;
+})();
+document.querySelectorAll("i[data-i]").forEach((el) => {
+  const paths = (ICONS[el.dataset.i] || []).map((d) => `<path d="${d}"/>`).join("");
+  el.style.display = "inline-flex";
+  el.innerHTML = `<svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="${el.dataset.sw || 2.2}" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
+});
+
+/* ── Strip layout ── */
+const body = document.body;
+const N = +body.dataset.panels, W = +body.dataset.w, H = +body.dataset.h;
+const strip = document.getElementById("strip");
+strip.style.width = `${N * W}px`;
+document.querySelectorAll(".tape[data-text]").forEach((t) => { t.textContent = t.dataset.text.repeat(Math.ceil((N * W + 600) / 300)); });
+
+const hash = location.hash.slice(1);
+const single = parseInt(hash, 10);
+if (single >= 1 && single <= N) {
+  document.documentElement.classList.add("single");
+  strip.style.transform = `translateX(${-(single - 1) * W}px)`;
+}
+if (hash.includes("grid")) document.documentElement.classList.add("grid");
+
+/* ── Anchoring: places an element on a point of a phone's screen, tilt included. ── */
+const nums = (s, d) => (s ? s.split(",").map(Number) : d);
+function anchor(phone, fx, fy) {
+  const m = document.createElement("b");
+  m.className = "anchor";
+  m.style.left = `${fx * 100}%`;
+  m.style.top = `${fy * 100}%`;
+  phone.querySelector(".screen").appendChild(m);
+  const r = m.getBoundingClientRect();
+  return { x: r.left, y: r.top };
+}
+function placeAt(el, pt) {
+  const pr = el.offsetParent.getBoundingClientRect();
+  const [dx, dy] = nums(el.dataset.shift, [0, 0]);
+  el.style.left = `${pt.x - pr.left + dx}px`;
+  el.style.top = `${pt.y - pr.top + dy}px`;
+}
+function layout() {
+  document.querySelectorAll(".lift[data-on]").forEach((el) => {
+    const phone = document.getElementById(el.dataset.on);
+    const img = phone.querySelector(".screen > img");
+    const src = el.dataset.src || img.getAttribute("src");
+    const go = (nw, nh) => {
+      const [x, y, w, h] = nums(el.dataset.box);
+      const k = (img.offsetWidth * (+el.dataset.scale || 1)) / nw;   // displayed px per capture px
+      el.style.width = `${w * nw * k}px`;
+      el.style.height = `${h * nh * k}px`;
+      el.style.backgroundImage = `url("${src}")`;
+      el.style.backgroundSize = `${nw * k}px ${nh * k}px`;
+      el.style.backgroundPosition = `${-x * nw * k}px ${-y * nh * k}px`;
+      el.style.transform = `translate(-50%,-50%) rotate(${+el.dataset.rot || 0}deg)`;
+      placeAt(el, anchor(phone, x + w / 2, y + h / 2));
+    };
+    if (el.dataset.src) { const i = new Image(); i.onload = () => go(i.naturalWidth, i.naturalHeight); i.src = src; }
+    else go(img.naturalWidth, img.naturalHeight);
+  });
+  document.querySelectorAll(".pop[data-on]").forEach((el) => {
+    const phone = document.getElementById(el.dataset.on);
+    const [fx, fy] = nums(el.dataset.at, [0.5, 0.5]);
+    el.style.transformOrigin = "center";
+    el.style.transform = `translate(-50%,-50%) scale(${+el.dataset.scale || 1}) rotate(${+el.dataset.rot || 0}deg)`;
+    placeAt(el, anchor(phone, fx, fy));
+  });
+  if (document.documentElement.classList.contains("grid")) {
+    document.querySelectorAll(".phone .screen").forEach((s) => {
+      for (let i = 1; i < 10; i++) {
+        s.insertAdjacentHTML("beforeend", `<span class="gl" style="left:${i * 10}%;top:0">.${i}</span><span class="gl" style="top:${i * 10}%;left:0">.${i}</span>`);
+      }
+    });
+  }
+}
+Promise.all([document.fonts.ready, new Promise((ok) => (document.readyState === "complete" ? ok() : addEventListener("load", ok)))]).then(layout);
+</script>
+</body>
+</html>
