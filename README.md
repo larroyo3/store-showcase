@@ -10,10 +10,6 @@ A skill for [Claude Code](https://claude.com/claude-code). Ask it to make your s
 
 <sub>Aléa, an app that picks a bar or restaurant for you: the raw screens from the emulator, then the Play Store set this skill made from them.</sub>
 
-![A five-screenshot App Store set in a soft style, made with store-showcase](skills/store-showcase/references/examples/potling/strip.jpg)
-
-<sub>An App Store set in a soft style, for Potling, a fictional plant-care app. Same skill, opposite brand.</sub>
-
 ## What it does
 
 Most store screenshots look the same: a gradient, a generic phone frame, a small caption. store-showcase pulls the levers a design studio would:
@@ -23,6 +19,10 @@ Most store screenshots look the same: a gradient, a generic phone frame, a small
 - **One continuous strip**: a banner or shape crosses from one screenshot to the next, backgrounds alternate, and every screenshot still stands on its own.
 - **Your brand, not a template's**: colors, fonts, icons, shadows and tone come from your code (Compose, SwiftUI, React Native, Flutter, XML themes, design tokens).
 - **Store-safe**: exact sizes (1080 × 1920 for Play, 1320 × 2868 for the App Store), no alpha channel, nothing Android in the App Store set, no banned claims ("#1", ratings, prices).
+
+![A five-screenshot App Store set in a soft style, made with store-showcase](skills/store-showcase/references/examples/potling/strip.jpg)
+
+<sub>An App Store set in a soft style, for Potling, a fictional plant-care app. Same skill, opposite brand.</sub>
 
 ## Install
 
